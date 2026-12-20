@@ -21,7 +21,9 @@
 #include "Chat.h"
 #include "Log.h"
 #include "Player.h"
+#include "Playerbots.h"
 #include "ScriptMgr.h"
+#include "SpellMgr.h"
 #include "SpellScript.h"
 #include "WorldSession.h"
 
@@ -34,6 +36,11 @@ namespace SoloCollections
 {
 namespace
 {
+bool IsPlayerbot(Player* player)
+{
+    return player && GET_PLAYERBOT_AI(player) != nullptr;
+}
+
 constexpr char const* kCreditsModuleName = "SoloCollections";
 constexpr char const* kCreditsSummary = "SoloCollections模块模拟军团再临版本的收藏系统和幻化系统。";
 constexpr char const* kCreditsAuthor = "本项目由woden开发";
@@ -456,7 +463,7 @@ public:
 
     void OnPlayerLogin(Player* player) override
     {
-        if (!player || !player->GetSession())
+        if (!player || !player->GetSession() || IsPlayerbot(player))
             return;
 
         SendModuleCredits(player);
@@ -484,7 +491,7 @@ public:
 
     void OnPlayerLogout(Player* player) override
     {
-        if (!player || !player->GetSession())
+        if (!player || !player->GetSession() || IsPlayerbot(player))
             return;
 
         if (GetBackendMode() == BackendMode::Lua)
@@ -503,11 +510,14 @@ public:
 
     void OnPlayerUpdate(Player* player, std::uint32_t diff) override
     {
+        if (!player || IsPlayerbot(player))
+            return;
         if (IsCppBackendOwner())
         {
             GetMountCollectionService().ReconcileNativeMountState(player);
             GetMountCollectionService().ReconcileCharacterMountActions(player);
-            if (player && player->GetSession() && !player->HasSpell(MountRandomSpellId))
+            if (player && player->GetSession() && !player->HasSpell(MountRandomSpellId) &&
+                sSpellMgr->GetSpellInfo(MountRandomSpellId) != nullptr)
             {
                 std::optional<AccountCacheSnapshot> snapshot = GetAccountCollectionCache().Snapshot(
                     AccountId(player->GetSession()->GetAccountId()));
@@ -525,7 +535,7 @@ public:
 
     void OnPlayerLearnSpell(Player* player, std::uint32_t spellId) override
     {
-        if (!IsCppBackendOwner())
+        if (!IsCppBackendOwner() || IsPlayerbot(player))
             return;
         GetMountCollectionService().OnPlayerLearnSpell(player, spellId);
         GetCompanionCollectionService().OnPlayerLearnSpell(player, spellId);
@@ -533,7 +543,7 @@ public:
 
     void OnPlayerStoreNewItem(Player* player, Item* item, std::uint32_t /*count*/) override
     {
-        if (!IsCppBackendOwner())
+        if (!IsCppBackendOwner() || IsPlayerbot(player))
             return;
         OnToyItem(player, item);
         // Player::StoreNewItem is the shared convergence path for mail,
@@ -543,7 +553,7 @@ public:
 
     void OnPlayerCreateItem(Player* player, Item* item, std::uint32_t /*count*/) override
     {
-        if (!IsCppBackendOwner())
+        if (!IsCppBackendOwner() || IsPlayerbot(player))
             return;
         OnToyItem(player, item);
         OnAppearanceItem(player, item, AppearanceUnlockTrigger::Craft);
@@ -551,7 +561,7 @@ public:
 
     void OnPlayerQuestRewardItem(Player* player, Item* item, std::uint32_t /*count*/) override
     {
-        if (!IsCppBackendOwner())
+        if (!IsCppBackendOwner() || IsPlayerbot(player))
             return;
         OnToyItem(player, item);
         // This callback contains only the reward item actually granted; never
@@ -563,7 +573,7 @@ public:
         std::uint8_t /*count*/, std::uint8_t /*bag*/, std::uint8_t /*slot*/, ItemTemplate const* /*pProto*/,
         Creature* pVendor, VendorItem const* /*crItem*/, bool /*bStore*/) override
     {
-        if (!IsCppBackendOwner())
+        if (!IsCppBackendOwner() || IsPlayerbot(player))
             return;
         OnToyItem(player, item);
         OnAppearanceItem(player, item, pVendor ? AppearanceUnlockTrigger::Vendor :
@@ -573,7 +583,7 @@ public:
     void OnPlayerEquip(Player* player, Item* item, std::uint8_t /*bag*/,
         std::uint8_t /*slot*/, bool /*update*/) override
     {
-        if (!IsCppBackendOwner())
+        if (!IsCppBackendOwner() || IsPlayerbot(player))
             return;
         OnAppearanceItem(player, item, AppearanceUnlockTrigger::Equipment);
     }
@@ -581,7 +591,7 @@ public:
     void OnPlayerLootItem(Player* player, Item* item, std::uint32_t /*count*/,
         ObjectGuid /*lootGuid*/) override
     {
-        if (!IsCppBackendOwner())
+        if (!IsCppBackendOwner() || IsPlayerbot(player))
             return;
         OnAppearanceItem(player, item, AppearanceUnlockTrigger::Loot);
     }
@@ -589,7 +599,7 @@ public:
     void OnPlayerGroupRollRewardItem(Player* player, Item* item, std::uint32_t /*count*/,
         RollVote /*voteType*/, Roll* /*roll*/) override
     {
-        if (!IsCppBackendOwner())
+        if (!IsCppBackendOwner() || IsPlayerbot(player))
             return;
         OnAppearanceItem(player, item, AppearanceUnlockTrigger::GroupRoll);
     }
