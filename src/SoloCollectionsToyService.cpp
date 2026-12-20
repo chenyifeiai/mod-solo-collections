@@ -7,6 +7,7 @@
 #include "Item.h"
 #include "Player.h"
 #include "Spell.h"
+#include "SpellHistory.h"
 #include "SpellMgr.h"
 #include "WorldSession.h"
 
@@ -141,7 +142,7 @@ public:
                     return "COOLDOWN";
             }
         }
-        if (definition->CooldownScope != ToyCooldownScope::None && player->HasSpellCooldown(definition->SpellId))
+        if (definition->CooldownScope != ToyCooldownScope::None && player->GetSpellHistory()->HasCooldown(definition->SpellId))
             return "COOLDOWN";
         SpellInfo const* spellInfo = sSpellMgr->GetSpellInfo(definition->SpellId);
         if (!spellInfo)
