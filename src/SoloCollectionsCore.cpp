@@ -5,6 +5,7 @@
 #include "Categories/Appearance/SoloCollectionsAppearanceCatalog.h"
 #include "SoloCollectionsCompanionCatalog.h"
 #include "SoloCollectionsCompanionService.h"
+#include "SoloCollectionsExtraCatalog.h"
 #include "SoloCollectionsIdentity.h"
 #include "SoloCollectionsMountCatalog.h"
 #include "SoloCollectionsMountService.h"
@@ -401,7 +402,13 @@ public:
         IdentityRegistry const& identities = GetIdentityRegistry();
         if (!identities.IsValid())
             throw std::runtime_error("generated identity registry is invalid");
+        (void)GetMountCatalog().Collections().size();
         (void)GetAppearanceCatalog().Collections().size();
+        (void)GetSetCatalog().Collections().size();
+        ExtraCatalogLoadStats const& extraStats = GetExtraCatalogLoadStats();
+        LOG_INFO("server.worldserver", ">> SoloCollections extra catalog ({}): +{} mounts, +{} appearances, +{} sets",
+            extraStats.Directory.empty() ? "none" : extraStats.Directory,
+            extraStats.Mounts, extraStats.Appearances, extraStats.Sets);
         CollectionProviderRegistry& registry = GetCollectionProviderRegistry();
         auto registerProvider = [&registry](std::string_view,
             std::unique_ptr<CollectionProvider> provider)

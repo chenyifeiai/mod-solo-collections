@@ -1,4 +1,5 @@
 #include "Categories/Appearance/SoloCollectionsAppearanceCatalog.h"
+#include "SoloCollectionsExtraCatalog.h"
 
 #include <stdexcept>
 
@@ -21,6 +22,7 @@ std::vector<AppearanceCollectionDefinition> LoadGeneratedAppearanceCollections()
             { sourcesBegin, sourcesBegin + generated.SourceCount } });
     }
 
+    AppendExtraAppearanceCollections(collections);
     return collections;
 }
 }

@@ -29,5 +29,15 @@ static std::vector<RaceIdentityDefinition> LoadGeneratedRaceIdentities()
         {LogicalRaceId{8}, "troll", 8, {"Troll", "TROLL"}, {}, "HORDE", "race.troll", "race.troll", "race.troll", "race.troll", "round-two-stage8-weapon-presentation-v2", "race.troll"},
         {LogicalRaceId{9}, "blood_elf", 10, {"BloodElf", "BLOODELF"}, {}, "HORDE", "race.blood_elf", "race.blood_elf", "race.blood_elf", "race.blood_elf", "round-two-stage8-weapon-presentation-v2", "race.blood_elf"},
         {LogicalRaceId{10}, "draenei", 11, {"Draenei", "DRAENEI"}, {}, "ALLIANCE", "race.draenei", "race.draenei", "race.draenei", "race.draenei", "round-two-stage8-weapon-presentation-v2", "race.draenei"},
+        {LogicalRaceId{11}, "goblin", 9, {"Goblin", "GOBLIN"}, {}, "HORDE", "race.goblin", "race.goblin", "race.goblin", "race.goblin", "round-two-stage8-weapon-presentation-v2", "race.goblin"},
+        {LogicalRaceId{12}, "worgen", 12, {"Worgen", "WORGEN"}, {}, "ALLIANCE", "race.worgen", "race.worgen", "race.worgen", "race.worgen", "round-two-stage8-weapon-presentation-v2", "race.worgen"},
+        {LogicalRaceId{13}, "high_elf", 13, {"HighElf", "HIGHELF"}, {}, "ALLIANCE", "race.high_elf", "race.high_elf", "race.high_elf", "race.high_elf", "round-two-stage8-weapon-presentation-v2", "race.high_elf"},
+        {LogicalRaceId{14}, "pandaren_alliance", 14, {"PandarenA", "PANDARENA", "Pandaren", "PANDAREN"}, {}, "ALLIANCE", "race.pandaren_alliance", "race.pandaren_alliance", "race.pandaren_alliance", "race.pandaren_alliance", "round-two-stage8-weapon-presentation-v2", "race.pandaren_alliance"},
+        {LogicalRaceId{15}, "pandaren_horde", 15, {"PandarenH", "PANDARENH"}, {}, "HORDE", "race.pandaren_horde", "race.pandaren_horde", "race.pandaren_horde", "race.pandaren_horde", "round-two-stage8-weapon-presentation-v2", "race.pandaren_horde"},
+        {LogicalRaceId{16}, "vulpera_alliance", 16, {"VulperaA", "VULPERAA", "Vulpera", "VULPERA"}, {}, "ALLIANCE", "race.vulpera_alliance", "race.vulpera_alliance", "race.vulpera_alliance", "race.vulpera_alliance", "round-two-stage8-weapon-presentation-v2", "race.vulpera_alliance"},
+        {LogicalRaceId{17}, "vulpera_horde", 17, {"VulperaH", "VULPERAH"}, {}, "HORDE", "race.vulpera_horde", "race.vulpera_horde", "race.vulpera_horde", "race.vulpera_horde", "round-two-stage8-weapon-presentation-v2", "race.vulpera_horde"},
+        {LogicalRaceId{18}, "nightborne", 18, {"Nightborne", "NIGHTBORNE"}, {}, "HORDE", "race.nightborne", "race.nightborne", "race.nightborne", "race.nightborne", "round-two-stage8-weapon-presentation-v2", "race.nightborne"},
+        {LogicalRaceId{19}, "ogre", 19, {"Ogre", "OGRE"}, {}, "HORDE", "race.ogre", "race.ogre", "race.ogre", "race.ogre", "round-two-stage8-weapon-presentation-v2", "race.ogre"},
+        {LogicalRaceId{20}, "goblin_alliance", 20, {"GoblinA", "GOBLINA"}, {}, "ALLIANCE", "race.goblin_alliance", "race.goblin_alliance", "race.goblin_alliance", "race.goblin_alliance", "round-two-stage8-weapon-presentation-v2", "race.goblin_alliance"},
     };
 }

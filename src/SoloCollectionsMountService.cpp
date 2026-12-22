@@ -620,6 +620,10 @@ private:
                 }
                 if (completed)
                 {
+                    for (std::uint32_t spellId : current.CandidateSpells)
+                        if (MountCollectionDefinition const* definition = GetMountCatalog().FindByUnlockSpell(spellId))
+                            if (!GetAccountCollectionCache().IsOwned(account, { MountCollectionTypeId, definition->Id }))
+                                QueueGrant(current, *definition, spellId, current.LoginCharacterGuid, CollectionSourceKind::Gameplay);
                     current.Phase = MigrationPhase::Complete;
                     current.CandidateSpells.clear();
                     return;

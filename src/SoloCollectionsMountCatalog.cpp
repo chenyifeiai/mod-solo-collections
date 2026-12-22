@@ -1,4 +1,5 @@
 #include "SoloCollectionsMountCatalog.h"
+#include "SoloCollectionsExtraCatalog.h"
 
 #include <stdexcept>
 #include <utility>
@@ -58,7 +59,12 @@ MountCollectionDefinition const* MountCatalog::FindByActionSpell(std::uint32_t s
 
 MountCatalog const& GetMountCatalog()
 {
-    static MountCatalog catalog(LoadGeneratedMountCollections());
+    static MountCatalog catalog = []
+    {
+        std::vector<MountCollectionDefinition> collections = LoadGeneratedMountCollections();
+        AppendExtraMountCollections(collections);
+        return MountCatalog(std::move(collections));
+    }();
     return catalog;
 }
 }

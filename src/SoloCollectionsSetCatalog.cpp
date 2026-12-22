@@ -1,4 +1,5 @@
 #include "SoloCollectionsSetCatalog.h"
+#include "SoloCollectionsExtraCatalog.h"
 
 #include "SoloCollectionsAccountCache.h"
 
@@ -143,7 +144,12 @@ std::vector<CollectionId> SetCatalog::CompletedByAccount(AccountId accountId) co
 
 SetCatalog const& GetSetCatalog()
 {
-    static SetCatalog catalog(LoadGeneratedSetCollections());
+    static SetCatalog catalog = []
+    {
+        std::vector<SetCollectionDefinition> collections = LoadGeneratedSetCollections();
+        AppendExtraSetCollections(collections);
+        return SetCatalog(std::move(collections));
+    }();
     return catalog;
 }
 }
